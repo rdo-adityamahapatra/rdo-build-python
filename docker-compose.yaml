@@ -6,16 +6,12 @@ services:
     image: python-from-source:3.9.13
     container_name: python-builder
     volumes:
-      - /home/aditya.mahapatra/Dev/Docker/volumes/rocky9-python-build/opt/python/3.9.13:/opt/python/3.9.13
-      - /home/aditya.mahapatra/Dev/Docker/volumes/rocky9-python-build/tmp:/tmp
+      - python-build:/opt/python/3.9.13
     working_dir: /workspace
     command: /bin/bash
     stdin_open: true
     tty: true
 
-  export-build:
-    image: python-from-source:3.9.13
-    container_name: python-build-exporter
-    volumes:
-      - /home/aditya.mahapatra/Dev/Docker/volumes/rocky9-python-build/opt/python/3.9.13:/export
-    command: sh -c "cp -r /opt/python/3.9.13/* /export/ && echo 'Build exported successfully to bind mount!'"
+volumes:
+  python-build:
+    driver: local
